@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlyDay — dá pra voar hoje?</title>
+<meta name="description" content="Veja se dá pra voar hoje no seu campo: vento, rajada, chuva e visibilidade, com o limite do seu equipamento.">
+<meta property="og:title" content="FlyDay — dá pra voar hoje?">
+<meta property="og:description" content="Vento, rajada, chuva e visibilidade do seu ponto de voo, com o limite do seu equipamento.">
+<style>
+  :root{--primary:#1C6DD0;--accent:#F4772E;--bg:#F7F9FC;--surface:#fff;--text:#16232F;--muted:#5B6B7C;--border:#DCE4ED}
+  @media (prefers-color-scheme:dark){:root{--primary:#5AA2F0;--accent:#FF9450;--bg:#0E141B;--surface:#1A222C;--text:#EDF2F8;--muted:#9FB0C0;--border:#2A3541}}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;
+       background:var(--bg);color:var(--text);
+       font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  main{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--border);
+       border-radius:16px;padding:28px 24px;text-align:center}
+  h1{font-size:22px;margin:0 0 8px}
+  p{color:var(--muted);line-height:1.5;margin:0 0 20px;font-size:15px}
+  .pista{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:12px;
+         margin-bottom:20px;font-size:14px;display:none}
+  .pista b{display:block;font-size:16px;color:var(--text);margin-bottom:2px}
+  a.btn{display:block;padding:14px;border-radius:999px;text-decoration:none;font-weight:600;margin-bottom:10px}
+  a.primary{background:var(--primary);color:#fff}
+  a.ghost{border:1px solid var(--primary);color:var(--primary)}
+  small{display:block;color:var(--muted);font-size:12px;margin-top:16px;line-height:1.5}
+</style>
+</head>
+<body>
+<main>
+  <h1>FlyDay</h1>
+  <p id="lead">Dá pra voar hoje? O FlyDay responde com o vento, a rajada, a chuva e a visibilidade do seu campo — no limite do seu equipamento.</p>
+  <div class="pista" id="pista"><b id="pista-nome">Pista compartilhada</b><span id="pista-info">Abra no app para adicionar aos seus locais.</span></div>
+  <a class="btn primary" id="abrir" href="#">Abrir no FlyDay</a>
+  <a class="btn ghost" id="loja" href="https://play.google.com/store/apps/details?id=com.flyday.app">Instalar o FlyDay</a>
+  <small>Seus dados ficam só no seu aparelho. O FlyDay não tem conta nem servidor — este link é só uma mensagem entre você e quem enviou.</small>
+</main>
+<script>
+// O payload viaja no FRAGMENTO (#p=), que o navegador NÃO envia ao
+// servidor: a coordenada da pista do colega não passa pelo log do GitHub
+// Pages. Todo o processamento abaixo é local, nesta página estática.
+(function () {
+  var frag = location.hash.replace(/^#/, '');
+  var payload = '';
+  frag.split('&').forEach(function (par) {
+    if (par.indexOf('p=') === 0) payload = decodeURIComponent(par.slice(2));
+  });
+  if (!payload && frag && frag.indexOf('=') === -1) payload = decodeURIComponent(frag);
+
+  var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+            (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  document.getElementById('loja').href = ios
+    ? 'https://apps.apple.com/br/app/id6788578818'
+    : 'https://play.google.com/store/apps/details?id=com.flyday.app';
+
+  var deep = 'flyday://abrir' + (payload ? '?p=' + encodeURIComponent(payload) : '');
+  document.getElementById('abrir').href = deep;
+
+  if (payload) {
+    document.getElementById('pista').style.display = 'block';
+    document.getElementById('lead').textContent =
+      'Um colega compartilhou a pista do campo com você.';
+    // Só decodifica pra MOSTRAR o nome — nada é enviado a lugar nenhum.
+    try {
+      var b64 = payload.split('.')[1] || '';
+      var json = JSON.parse(decodeURIComponent(escape(atob(
+        b64.replace(/-/g, '+').replace(/_/g, '/')))));
+      var pistas = json.p || [];
+      if (pistas.length === 1 && pistas[0].name) {
+        document.getElementById('pista-nome').textContent = pistas[0].name;
+      } else if (pistas.length > 1) {
+        document.getElementById('pista-nome').textContent = pistas.length + ' pistas';
+      }
+    } catch (e) { /* payload ilegível: o convite ainda vale como convite */ }
+  }
+
+  // Tenta abrir o app sozinho; se nada acontecer, a página fica aí com os
+  // dois botões. Nunca redireciona pra loja automaticamente — quem chegou
+  // aqui com o app instalado não pode ser jogado numa ficha de download.
+  setTimeout(function () { location.href = deep; }, 350);
+})();
+</script>
+</body>
+</html>
