@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.flyday.app",
+    "sha256_cert_fingerprints": ["E8:20:D5:75:FD:D3:FE:B4:AD:7E:95:99:5B:C8:CF:FA:44:20:F6:0B:67:29:2B:17:D1:D8:0F:9D:44:66:B4:D4"]
+  }
+}]
