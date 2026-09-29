@@ -40,27 +40,55 @@
 // O payload viaja no FRAGMENTO (#p=), que o navegador NÃO envia ao
 // servidor: a coordenada da pista do colega não passa pelo log do GitHub
 // Pages. Todo o processamento abaixo é local, nesta página estática.
+// Provider token da Apple (App Store Connect > Analytics > Fontes >
+// "Gerar link de campanha" — o número `pt=` do link gerado). Não é segredo:
+// ele aparece em todo link de campanha. Vazio = link da loja sem campanha
+// (sem o `pt` a Apple ignora o `ct`), e o botão continua funcionando.
+var APPLE_PROVIDER_TOKEN = '';
+var APP_STORE_ID = '6788578818';
+var PLAY_ID = 'com.flyday.app';
+
 (function () {
   var frag = location.hash.replace(/^#/, '');
   var payload = '';
+  var origem = '';
   frag.split('&').forEach(function (par) {
     if (par.indexOf('p=') === 0) payload = decodeURIComponent(par.slice(2));
+    if (par.indexOf('o=') === 0) origem = decodeURIComponent(par.slice(2));
   });
   if (!payload && frag && frag.indexOf('=') === -1) payload = decodeURIComponent(frag);
+  // Só origens conhecidas viram campanha — nada do fragmento vai cru pra URL
+  // da loja.
+  var boletim = origem === 'boletim';
 
   var ios = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
             (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  document.getElementById('loja').href = ios
-    ? 'https://apps.apple.com/br/app/id6788578818'
-    : 'https://play.google.com/store/apps/details?id=com.flyday.app';
+  // Campanha do Boletim do campo (Sprint 17, C3). A loja só recebe a
+  // ORIGEM — nunca a pista, que continua só no fragmento, neste aparelho.
+  //  - Play: `referrer` (URL-encoded) com utm_source/utm_medium.
+  //  - App Store: link de campanha (`pt` + `ct` + `mt=8`).
+  var play = 'https://play.google.com/store/apps/details?id=' + PLAY_ID +
+    (boletim ? '&referrer=utm_source%3Dboletim%26utm_medium%3Dwhatsapp' : '');
+  var appStore = boletim && APPLE_PROVIDER_TOKEN
+    ? 'https://apps.apple.com/app/apple-store/id' + APP_STORE_ID +
+      '?pt=' + APPLE_PROVIDER_TOKEN + '&ct=boletim&mt=8'
+    : 'https://apps.apple.com/br/app/id' + APP_STORE_ID;
+  document.getElementById('loja').href = ios ? appStore : play;
+
+  if (boletim && !payload) {
+    document.getElementById('lead').textContent =
+      'Um colega compartilhou o boletim do campo com você. No FlyDay você ' +
+      'vê o veredito hora a hora, no limite do seu equipamento.';
+  }
 
   var deep = 'flyday://abrir' + (payload ? '?p=' + encodeURIComponent(payload) : '');
   document.getElementById('abrir').href = deep;
 
   if (payload) {
     document.getElementById('pista').style.display = 'block';
-    document.getElementById('lead').textContent =
-      'Um colega compartilhou a pista do campo com você.';
+    document.getElementById('lead').textContent = boletim
+      ? 'Um colega compartilhou o boletim e a pista do campo com você.'
+      : 'Um colega compartilhou a pista do campo com você.';
     // Só decodifica pra MOSTRAR o nome — nada é enviado a lugar nenhum.
     try {
       var b64 = payload.split('.')[1] || '';
