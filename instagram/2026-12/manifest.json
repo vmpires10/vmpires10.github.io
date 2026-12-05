@@ -1,6 +1,6 @@
 {
   "month": "2026-12",
-  "publishOn": "2026-12-05",
+  "publishOn": null,
   "posts": [
     {
       "product": "mobiad",
@@ -13,7 +13,7 @@
       ],
       "caption": "Seu próximo cliente está sentado no banco de trás. 👀\nEm Uberlândia, sua loja pode estar no folder preso atrás do banco de 10 carros de aplicativo, por 30 dias.\n✅ A arte é nossa, com a sua aprovação\n✅ Cupom só seu: você vê quantas pessoas abriram\n✅ Uma loja por ramo, sem concorrente do lado\nR$ 197 por 30 dias. Reservar não custa nada: o Pix só é cobrado quando 7 lojas confirmarem.\n👉 Chama no WhatsApp (34) 98851-7080 e veja se o seu ramo está livre.\n#uberlandia #comerciolocal #marketinglocal #publicidade #empreendedorismo",
       "story": "https://vmpires10.github.io/instagram/2026-12/2026-12_mobiad_story.jpg",
-      "skip": false
+      "skip": true
     },
     {
       "product": "flyday",
@@ -39,7 +39,12 @@
       ],
       "caption": "Diretoria de clube não devia passar o mês cobrando afiliado no WhatsApp. 😮‍💨\nCom o MeuHangar:\n💸 A mensalidade se cobra sozinha: PIX, boleto ou cartão, com baixa automática\n🛬 Só entra na pista quem está em dia\n📋 Cadastro dos afiliados num lugar só. Adeus, planilha\nE o dinheiro cai na conta do próprio clube, no CNPJ dele. Sem fidelidade.\n👉 Fale com a gente pelo direct ou no WhatsApp (34) 98851-7080.\n#aeromodelismo #modelismo #clubedemodelismo #gestaodeclubes #rc",
       "story": "https://vmpires10.github.io/instagram/2026-12/2026-12_meuhangar_story.jpg",
-      "skip": false
+      "skip": true
     }
-  ]
+  ],
+  "published": {
+    "flyday": "https://www.instagram.com/p/DgjgF2eDQtv/",
+    "mobiad": "18116631206142972",
+    "meuhangar": "18121738025006511"
+  }
 }
