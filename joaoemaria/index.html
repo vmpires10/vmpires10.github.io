@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>João e Maria Diversões | Achados de brinquedos</title>
-<meta name="description" content="Brinquedos em alta e ideias de presente. Ache o número do post e vá direto para a loja.">
+<meta name="description" content="Achados de brinquedos para presentear gastando menos. Ache o número do post e veja a oferta.">
 <meta property="og:title" content="João e Maria Diversões">
-<meta property="og:description" content="Brinquedos em alta e ideias de presente.">
+<meta property="og:description" content="Achados de brinquedos para presentear gastando menos.">
 <meta property="og:image" content="https://vmpires10.github.io/joaoemaria/capa.jpg">
 <meta property="og:url" content="https://vmpires10.github.io/joaoemaria/">
 <meta name="theme-color" content="#FFF6DF">
@@ -21,7 +21,17 @@ header{text-align:center}
 header img{width:112px;height:112px;border-radius:50%;display:block;margin:0 auto 12px}
 h1{font:800 32px/1.1 Baloo,sans-serif;margin:0}
 header p{margin:6px 0 0;color:#4A5180}
-.aviso{margin:20px 0;padding:12px 16px;border-radius:14px;background:#E4EDFF;font-size:15px}
+#busca{margin-top:24px}
+.preco{margin:0 0 10px;line-height:1.25}
+.preco s{color:#5E6486;font-size:15px;margin-right:6px}
+.preco b{font:800 25px/1 Baloo,sans-serif;color:#0D7348}
+.preco small{display:block;font-size:13px;color:#4A5180;margin-top:3px}
+.selo{display:inline-block;background:#FFC629;border-radius:8px;padding:1px 8px;font-size:14px;margin-left:6px}
+.cupom{margin:0 0 10px;font-size:15px}
+.dicas{background:#E3F7EC;border-radius:18px;padding:20px;margin-top:22px}
+.dicas ol{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.dicas ol li{background:none;padding:0;gap:12px;align-items:flex-start;border-radius:0}
+.dicas i{flex:none;width:34px;height:34px;border-radius:9px;display:grid;place-items:center;color:#fff;background:#0D7348;font:800 19px/1 Baloo,sans-serif}
 label{display:block;margin-bottom:6px}
 input{width:100%;font:inherit;color:inherit;padding:13px 16px;border:2px solid #8089B5;border-radius:14px;background:#fff}
 ul{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:14px}
@@ -43,26 +53,41 @@ footer{margin-top:30px;text-align:center;font-size:14px;color:#4A5180}
 <header>
 <img src="avatar.jpg" alt="" width="112" height="112">
 <h1>João e Maria Diversões</h1>
-<p>Brinquedos em alta e ideias de presente</p>
+<p>Brinquedos em alta para presentear gastando menos</p>
 </header>
-<p class="aviso">Usamos links de afiliado: podemos ganhar comissão pelas compras feitas por aqui.</p>
 <div id="busca" hidden><label for="q">Qual é o número do post?</label><input id="q" type="search" placeholder="Número ou nome do brinquedo" autocomplete="off"></div>
 <ul id="lista"></ul>
 <div class="vazio" id="vazio" role="status"><h2 id="vt">Primeiros achados em breve</h2><p id="vp">Siga o perfil para ver quando chegarem.</p></div>
-<footer>Não vendemos os produtos. Preço, estoque e entrega são da loja. Confira tudo antes de comprar.</footer>
+<section class="dicas"><h2>3 jeitos de pagar menos</h2><ol>
+<li><i>1</i><span>Veja se há cupom na página do produto.</span></li>
+<li><i>2</i><span>Compare o preço de outros vendedores.</span></li>
+<li><i>3</i><span>Some o frete antes de decidir.</span></li>
+</ol></section>
+<footer>Preço e estoque podem mudar na loja.<br>Publicidade: links de afiliado.</footer>
 </main>
 <script>
 const $=i=>document.getElementById(i);let P=[];
 const norm=s=>String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
+const brl=v=>v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 function show(){
   const q=norm($("q").value).replace(/^\s*(n[ºo°.]*\s*|#\s*)(?=\d)/,"").trim();
   const r=P.filter(p=>!q||(/^\d+$/.test(q)?p.numero===Number(q):norm(p.nome).includes(q)));
   $("lista").replaceChildren(...r.map(p=>{
     const li=el("li");
     if(p.imagem){const i=el("img");i.src=p.imagem;i.alt="";i.loading="lazy";li.append(i)}else li.append(el("div","num",p.numero));
-    const d=el("div");d.append(el("div","tag","Achado nº "+p.numero),el("h2","",p.nome));
-    const a=el("a","btn","Ver na loja");a.href=p.link;a.target="_blank";a.rel="sponsored noopener";a.setAttribute("aria-label","Ver na loja: "+p.nome);
+    const d=el("div");d.append(el("div","tag","Achado nº "+p.numero+" · publi"),el("h2","",p.nome));
+    const dias=(Date.now()-new Date(p.conferidoEm+"T12:00:00-03:00"))/864e5;
+    if(p.preco>0&&dias<4){
+      const b=el("p","preco");
+      if(p.precoAntes>p.preco)b.append(el("s","",brl(p.precoAntes)));
+      b.append(el("b","",brl(p.preco)));
+      const off=Math.floor((1-p.preco/p.precoAntes)*100);
+      if(p.precoAntes>p.preco&&off>=5)b.append(el("span","selo",off+"% off"));
+      b.append(el("small","","Preço visto em "+p.conferidoEm.slice(8)+"/"+p.conferidoEm.slice(5,7)));d.append(b);
+      if(p.cupom)d.append(el("p","cupom","Cupom: "+p.cupom));
+    }
+    const a=el("a","btn","Ver oferta");a.href=p.link;a.target="_blank";a.rel="sponsored noopener";a.setAttribute("aria-label","Ver oferta: "+p.nome);
     d.append(a);li.append(d);return li}));
   $("vazio").hidden=r.length>0;
   if(P.length&&!r.length){$("vt").textContent="Não achamos esse";$("vp").textContent="Confira o número no post e tente de novo."}
