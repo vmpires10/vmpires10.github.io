@@ -1,1 +1,12 @@
-{"produtos":[]}
+{
+  "produtos": [
+    {
+      "numero": 1,
+      "nome": "Kit 100 cartas Pokémon Copag, com 20 brilhantes e 1 ultra rara",
+      "link": "https://meli.la/2F9eLVt",
+      "imagem": "posts/2026-12-25/1.jpg",
+      "preco": 69.9,
+      "conferidoEm": "2026-12-25"
+    }
+  ]
+}
