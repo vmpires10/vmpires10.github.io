@@ -1,5 +1,5 @@
 {
-  "proximoNumero": 2,
+  "proximoNumero": 3,
   "posts": [
     {
       "numero": 1,
@@ -11,6 +11,17 @@
       "imagem": "https://vmpires10.github.io/joaoemaria/posts/2026-12-25/1.jpg",
       "legenda": "Um kit de cartas rende mais que comprar pacotinho por pacotinho? Vale fazer a conta. 🃏\n\nSão 100 cartas Pokémon da Copag, com 20 brilhantes e 1 ultra rara, segundo o anúncio.\nA ultra rara é aleatória: não dá para escolher qual vem.\nAntes de comprar, divida o preço pelo número de cartas e compare com os pacotes avulsos.\nVeja também a idade indicada, a reputação do vendedor, se há cupom e o valor do frete.\n\nAchado nº 1, link na bio 👆\n\n#publi #cartaspokemon #presentecriativo #dicadepresente #brinquedos",
       "link": "https://meli.la/2F9eLVt"
+    },
+    {
+      "numero": 2,
+      "nome": "Pack 5 Ferrari Hot Wheels, original Mattel",
+      "tipo": "hype",
+      "rodada": "2026-12-25",
+      "status": "pronto",
+      "publicarEm": "2026-12-27",
+      "imagem": "https://vmpires10.github.io/joaoemaria/posts/2026-12-25/2.jpg",
+      "legenda": "Tem fã de carrinho na família? Este pack já vem com 5 Ferraris. 🏎️\n\nSão 5 modelos Hot Wheels numa caixa só, original Mattel segundo o anúncio.\nServe para brincar ou para começar uma coleção.\nVale a conta: divida o preço por 5 e compare com os carrinhos avulsos.\nVeja se há cupom, some o frete e confira a idade indicada na embalagem.\n\nAchado nº 2, link na bio 👆\n\n#publi #hotwheels #carrinhos #dicadepresente #brinquedos",
+      "link": "https://meli.la/1DyUsn8"
     }
   ]
 }
